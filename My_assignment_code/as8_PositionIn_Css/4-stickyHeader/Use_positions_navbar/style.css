@@ -1,0 +1,64 @@
+/* Reset styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+header.sticky-header {
+    position: sticky;
+    top: 0px;
+    background-color: #333;
+    color: white;
+    padding: 10px 20px;
+    z-index: 1000;
+    height: 50px;
+}
+
+header .logo {
+     position: absolute; /*body is used as nearest ancestor.sence parent container is not positioned as relative position. */
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+}
+
+header .nav {
+    position: absolute; /*body is used as nearest ancestor.sence parent container is not positioned as relative position. */
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+header .nav ul {
+    list-style: none;
+    display: inline-block;
+}
+
+header .nav ul li {
+    display: inline-block;
+    margin-left: 20px;
+    cursor: pointer;
+    color: white;
+    transition: color 0.3s;
+}
+
+header .nav ul li:hover {
+    color: #ff9800;
+}
+
+main {
+    padding: 20px;
+}
+
+section {
+    text-align: justify;
+    height: 2000px; /* Add height to demonstrate scrolling */
+}

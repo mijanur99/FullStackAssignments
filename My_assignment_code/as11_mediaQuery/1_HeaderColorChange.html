@@ -1,0 +1,75 @@
+<!-- Create a simple webpage with a header, a main content section, and a footer. Apply a media query that
+changes the background color of the header to blue when the screen width is less than 600px. -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+             margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;  
+        }
+
+        body{
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;  
+            height: 100vh;
+            width: 100%;
+        }
+      
+        main{
+            background-color: red;
+            height:100%;
+            padding:auto;
+            color:white;
+            display:flex;
+            align-items: center;
+        }
+            
+        header{
+            background-color: green;
+            padding:auto;
+            height: fit-content;
+            text-align: center;
+             padding:10px;
+       }
+
+       footer{
+            background-color: grey;
+            height: fit-content;
+            padding:10px;
+            text-align: center;
+            color:white;
+        }
+
+@media screen and (max-width: 600px){
+    header{
+        background-color: blue;
+        color:white;
+}
+}
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Responsive Header</h1>
+    </header>
+    <main>
+        <p>
+            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quibusdam, itaque a amet minus nostrum est corporis asperiores illum, corrupti sint minima, neque adipisci nobis facilis ex et. Accusantium perspiciatis, sit reiciendis autem rerum id itaque tenetur beatae ex ab possimus neque, magni quas. Sunt, exercitationem. Ipsa voluptates non deleniti repellendus?
+        </p>
+    </main>
+
+    <footer>
+        <p>Copyright &copy; 2025</p>
+    </footer>
+</body>
+</html>

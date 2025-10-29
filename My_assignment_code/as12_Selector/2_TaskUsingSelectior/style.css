@@ -1,0 +1,18 @@
+
+/* use decendent combinatior selector  */
+
+ul li,a{
+    list-style: none;
+    text-decoration:none;
+}
+
+/* use child combinatior selector  */
+ul > li{
+   display: inline;     
+}
+
+/* use adjacent combinatior or next child combinatiorselector  */
+
+li + li{
+margin-left: 10px;
+}

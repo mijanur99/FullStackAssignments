@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AJAX Request Example</title>
+</head>
+<body>
+  <h2>User Names from API</h2>
+  <ul id="userList"></ul>
+
+  <script>
+    // Create an XMLHttpRequest object
+    const xhr = new XMLHttpRequest();
+
+    // Configure it: GET-request for the URL
+    xhr.open("GET", "https://jsonplaceholder.typicode.com/users", true);
+
+    // Set up what happens when the request is loaded
+    xhr.onload = function () {
+      if (xhr.status === 200) {
+        // Parse JSON response
+        const users = JSON.parse(xhr.responseText);
+
+        // Output element
+        const userList = document.getElementById("userList");
+
+        // Loop through users and log names
+        users.forEach(user => {
+          console.log(user.name); // Log to browser console
+
+          // Also display on the page
+          const li = document.createElement("li");
+          li.textContent = user.name;
+          userList.appendChild(li);
+        });
+      } else {
+        console.error("Failed to fetch data. Status:", xhr.status);
+      }
+    };
+
+    // Handle network errors
+    xhr.onerror = function () {
+      console.error("Network error occurred.");
+    };
+
+    // Send the request
+    xhr.send();
+  </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Styled Form with Opacity</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Registration Form</h1>
+
+  <form class="form">
+
+    <!-- Section with opacity applied -->
+    <fieldset class="form__section form__section--transparent">
+      <legend>Personal Info</legend>
+
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" class="form__input"><br><br>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" class="form__input"><br><br>
+
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" class="form__input">
+    </fieldset>
+
+    <!-- Section with standard styling -->
+    <fieldset class="form__section">
+      <legend>Preferences</legend>
+
+      <p>Gender:</p>
+      <label><input type="radio" name="gender" value="male"> Male</label><br>
+      <label><input type="radio" name="gender" value="female"> Female</label><br><br>
+
+      <label for="country">Country:</label>
+      <select id="country" name="country" class="form__input">
+        <option>India</option>
+        <option>USA</option>
+        <option>UK</option>
+      </select><br><br>
+
+      <label><input type="checkbox" name="subscribe"> Subscribe to newsletter</label><br><br>
+
+      <label for="message">Message:</label><br>
+      <textarea id="message" name="message" rows="4" class="form__input"></textarea>
+    </fieldset>
+
+    <button type="submit" class="form__button">Submit</button>
+  </form>
+
+</body>
+</html>
+<!-- Key Features:
+Custom color palette defined with CSS variables using :root.
+
+form__section--transparent uses rgba to apply opacity to the background without affecting the text.
+
+form__input class applies consistent styling to all form fields.
+
+The BEM convention is lightly used for clean structure (form__section, form__input, form__button). -->

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>grid and flexbox</title>
+<style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+     .item1 { grid-area: header; }
+     .item2 { grid-area: menu; }
+     .item3 { grid-area: main; }
+     .item4 { grid-area: right; }
+     .item5 { grid-area: footer; } /*  test case for grid-template-areas */
+
+
+    .container{
+        height: auto;
+        border: 1px solid black;
+        padding: 5px;
+
+        /* display: flex;  */
+        /* flex-direction: column; */
+        /* default or when flex-direction is set to 'row' main axis is horizontally left to right and cross axis is vartical 
+        but when flex-direction is set to 'column' then main axis will be vertically top to bottom and cross axis will also change to horizontal) */
+        /*flex-flow:column wrap;  shorthand for flex-direction and flex-wrap*/
+        
+        display: grid; 
+        /* grid-template-rows:repeat(5, 1fr); 
+           grid-template-columns: repeat(5, 1fr);
+         */
+        /*grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));/* until getting the minimum space of 200px, it will increase the size of column to 1fr,whenever the space is available another column will be fitted automatically ,it is another best way to use when we don't know how many items we have in the grid and we want to get responsiveness*/
+       /* grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); /*create blank grid columns when the space is available and it will fill the space automatically*/
+
+          grid-template-areas:   'header header header header header header'
+                                 'menu    main   main   main   right  right'
+                                 'menu   footer footer footer footer footer';
+         /*Specifies how to display columns and rows, using named grid items*/
+
+        /* grid-template: 50px 50px auto/150px 150px auto;  */
+        /*A shorthand property for the grid-template-rows, grid-template-columns and grid-template-areas properties. first spesifiy the rows and then columns*/
+
+         /* grid-auto-columns: 200px; set defaul size for all columns*/
+         /*grid-auto-rows: 50px;  set defaul size for all rows*/
+         /* grid-auto-flow: row; auto placed items row by row or column by column , value can be row or column, dense and row dense or column dense*/
+
+          /* grid: ". . " ; 
+           /*A shorthand property for the grid-template-rows, grid-template-columns, grid-template-areas, grid-auto-rows, grid-auto-columns, and the grid-auto-flow properties */
+
+        gap: 10px;/*shorthand for grid-column-gap and grid-row-gap;*/
+        
+         /*justify-content: center; /* align items on main axis*/
+        /*justify-items: flex-end; /* only working with grid;not working in flex box*/
+
+         /* align-items:end; /* align items on cross axis*/
+        /* flex-wrap: wrap; */
+         /* align-content: center; /* align items on cross axis and it only work when flex-wrap is set to wrap;*/
+
+        /* place-content: center; shorthand for justify-content and align-content;*/
+         /* place-items: center; shorhand for justify-items and align-items;*/
+
+         /* position: relative; */
+    }
+    
+
+    .container > div{
+         /* height: 50px;
+        width: 150px;  */
+        padding: 5px;
+        background-color:pink;
+        border: 1px solid black;
+       text-align: center;     
+    }
+
+      .item1{ 
+         justify-self:center;  /*only  working with grid; */
+         align-self: center; 
+         border-radius: 50%;
+         /* position:relative;
+        top: 45%;
+        left: 50vw; */ 
+        
+    }  
+      .item9{
+       /* grid-row-start: 2;
+       grid-row-end: 4;
+       grid-column-start: 1;
+       grid-column-end: -1;
+
+       grid-area: -2 /1/ -1/-1; /* shorthand for grid-row-start: -2; grid-column-start:1; grid-row-end: -1; grid-column-end: -1 or item_name;here -1 refers to the last row and column which is opposite to row and column no1 
+       **** The grid-area property can also be used to assign a name to a grid item. Named grid items can then be referenced to by the grid-template-areas property of the grid container*/
+      
+       background-color: blue;
+       border: 1px solid black;
+       text-align: center; 
+
+    }
+
+      /* .item4{
+        grid-area: 3/-2/-2/-1;
+     } */
+
+       /* .item5{
+       grid-column-start: 1;
+       grid-column-end: -1;
+       grid-row-start: 1;
+       grid-row-end: 2; */
+      /* grid-row: 1/2; shorthand for grid-row is grid-row-start and grid-row-end;*/
+
+       /* flex-grow:4 ; */
+       /* flex-shrink: 3 ; */
+       /* flex-basis :300px; /*difference between flex-basis and min-width is that flex-basis is used to set the initial size of the element whereas min-width is used to set the minimum size of the element. in flex basis items and srink according to container size but in min-width items will not shrink according to container size .min-width is use a hard code for any type of element,whenever we use flex-basis we can use any*/ 
+      /* flex: 4 3 300px; /*shorthand for flex-grow, flex-shrink,flex-basis;*/
+/*        
+       border: 1px solid black;
+       text-align: center;   
+    } */
+
+
+
+
+    /* .item6{
+      /*  grid-row: 2/span 2;   start from column 2 and span to another two column*/
+      /* grid-column: 2/3;     shorthand for grid-column-start: 2; grid-column-end: 3; */
+      
+       /* grid-area: 3/1/-2/-3;
+       border: 1px solid black;
+       text-align: center;     
+    }
+
+    .item7{
+          grid-area: -5/-3/-2/-2;
+           border-radius: 50%;
+        } 
+
+     .item8{
+            grid-column: 1 / -1;
+            grid-row: 5 / -1;
+        }  */
+  
+        
+/* set apperance order of flex items */
+     /* .item1 { order: 3;
+    align-self: center; }
+
+     .item2 { order: 1; }
+     .item3 { order: 2; } 
+     .item4 { order: 4; }
+     .item5 { order: 5; }
+     .item6 { order: 6; } 
+     .item7 { order: 7; }
+     .item8 { order: 8; }
+     .item9 { order: 9; } */
+
+
+
+
+
+
+ 
+
+
+</style>
+
+
+</head>
+<body>
+    <h1>  Test all properties in grid and flexbox</h1>
+    <div class="container">
+        <div class="item1">item-1</div>
+        <div class="item2">item-2</div>
+        <div class="item3">item-3</div>
+        <div class="item4">item-4</div>
+        <div class="item5">item-5</div>
+        <div class="item6">item-6</div>
+        <div class="item7">item-7</div>
+        <div class="item8">item-8</div>
+        <div class="item9">item-9</div>
+    </div>
+</body>
+ <!-- justify-items and justify-self do not work with flexbox; use them with CSS Grid only -->
+</html>
+
+
+
+
+
+
+

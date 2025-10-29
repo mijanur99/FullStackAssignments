@@ -1,0 +1,49 @@
+<!-- Q4. Illustrate one example of a pseudo-class selector hover example should include the following---
+ * An example should be one HTML button tag.
+
+ *   When hovering the color should be changed and the shadow of the    button should be added.
+
+ *  Proper padding space should be given .
+
+ *   The cursor style should be changed to pointer on hover. -->
+
+
+
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+   <style>
+      button{
+           margin: 5px;
+           padding: 15px;
+           font-style:bold;
+           font-size: medium;
+           transition-duration: 0.5s;
+           border-radius: 5px;
+      }
+      button:hover{
+           box-shadow: 5px 5px 10px rgb(0, 0, 0); 
+            cursor: pointer;
+      }
+
+      .red:hover{
+         background-color: red;
+         color: white
+      }
+
+       .blue:hover{
+         background-color:blue;
+         color: white
+      }
+
+   </style>
+ </head>
+ <body>
+    <button class="red">red-button</button>
+    <button class="blue">blue-button</button>
+ </body>
+ </html>

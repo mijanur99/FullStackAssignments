@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flex Centered Item</title>
+  <style>
+    .container {
+      display: flex;
+      flex-direction: row;
+      height: 400px;
+      align-items: space-between;
+      justify-content: center;
+      position: relative;
+      background: #f0f0f0;
+      border: 1px solid #000;
+      gap: 25px;
+    }
+    .top-row {
+      display: flex;
+      gap: 10px;
+      /* position: absolute;
+      top: 0;
+      left: 50%; */
+      /* transform: translateX(-50%); */
+      /* margin-top: 20px; */
+      border: 1px solid #000;
+      align-self: flex-start;
+    }
+    .item {
+      background: lightblue;
+      padding: 10px 20px;
+      border: 1px solid #000;
+      border-radius: 4px;
+    }
+    .center-item {
+      background: lightcoral;
+      padding: 20px 40px;
+      border: 2px solid #000;
+      border-radius: 4px;
+       align-self: center;
+       position: absolute;
+       left: 50%; 
+      /* z-index: 1; */
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-row">
+      <div class="item">Item 2</div>
+      <div class="item">Item 3</div>
+      <div class="item">Item 4</div>
+      <div class="item">Item 5</div>
+      <div class="item">Item 6</div>
+    </div>
+    <div class="center-item">Item 1</div>
+  </div>
+</body>
+</html>

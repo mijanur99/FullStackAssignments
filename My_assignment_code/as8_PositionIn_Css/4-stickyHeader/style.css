@@ -1,0 +1,60 @@
+/* Reset styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+header.sticky-header {
+    position: sticky;
+    top: 0;
+    background-color: #333;
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+}
+
+header .logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+header .nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+header .nav ul li {
+    cursor: pointer;
+    color: white;
+    transition: color 0.3s;
+}
+
+header .nav ul li:hover {
+    color: #ff9800;
+}
+
+main {
+    padding: 20px;
+}
+
+section {
+    text-align: justify;
+}
+
+.first_heading{
+    position:sticky;
+
+    top: 50px;
+    background: goldenrod;
+}
+

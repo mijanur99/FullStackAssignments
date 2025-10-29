@@ -1,0 +1,51 @@
+
+
+/* B */
+
+nav a{
+    color:red
+}
+
+nav > h2{
+    background-color: green;
+    color:white;
+}
+
+div+p{
+    background-color: red;
+    color:white
+}
+
+
+/* C */
+
+
+a[href]{
+    color:red;
+    text-decoration: none;
+}
+
+a[class="active"]{
+    color:blue;
+    text-decoration: underline;
+}
+
+a[target="_self"]{
+    background-color: yellow;
+}
+
+/* D */
+
+
+p:last-child::after{
+    content:"........."
+}
+
+li::marker{
+    color:green;
+}
+
+p:nth-child(even)::first-letter{
+    color: red;
+    font-size:30px;
+}

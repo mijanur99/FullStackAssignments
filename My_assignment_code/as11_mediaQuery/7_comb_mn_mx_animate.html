@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Responsive Dashboard</title>
+  <style>
+    :root {
+      --bg: #f0f2f5;
+      --text: #333;
+      --card: #fff;
+      --accent: #333;
+    }
+
+    [data-theme="dark"] {
+      --bg: #121212;
+      --text: #eee;
+      --card: #1e1e1e;
+      --accent: #fff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: all 0.3s ease;
+    }
+
+    header {
+      background-color: var(--accent);
+      color: var(--bg);
+      padding: 1rem;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-logo {
+      font-size: 1.5rem;
+    }
+
+    .menu-toggle, .theme-toggle {
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--bg);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .nav-links a {
+      color: var(--bg);
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+
+    .nav-links a:hover {
+      background-color: #555;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 1rem;
+    }
+
+    .main {
+      flex: 2;
+      padding: 1rem;
+      background-color: var(--card);
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      transition: background 0.3s;
+    }
+
+    .main img {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+
+    .sidebar {
+      flex: 1;
+      padding: 1rem;
+      background-color: var(--card);
+      border-radius: 8px;
+      margin-left: 1rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .card {
+      background-color: #e9ecef;
+      padding: 1rem;
+      border-radius: 6px;
+      transition: transform 0.3s ease, background 0.3s;
+    }
+
+    [data-theme="dark"] .card {
+      background-color: #292929;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    footer {
+      background-color: var(--accent);
+      color: var(--bg);
+      text-align: center;
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+
+    footer a {
+      color: #ccc;
+      margin: 0 10px;
+      text-decoration: none;
+    }
+
+    /* Responsive: Small Screens */
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        width: 100%;
+        display: none;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        margin-left: 0;
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Medium Screens */
+    @media (min-width: 601px) and (max-width: 1024px) {
+      .main {
+        flex: 3;
+      }
+
+      .sidebar {
+        flex: 2;
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Large Screens */
+    @media (min-width: 1025px) {
+      .container {
+        max-width: 1200px;
+        margin: auto;
+      }
+
+      .sidebar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="nav-logo">MyDashboard</div>
+    <div>
+      <span class="theme-toggle" onclick="toggleTheme()">🌓</span>
+      <span class="menu-toggle" onclick="toggleMenu()">☰</span>
+    </div>
+    <div class="nav-links" id="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Dashboard</a>
+      <a href="#">Profile</a>
+      <a href="#">Logout</a>
+    </div>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="main">
+    <h2>Dashboard Overview</h2>
+    <img src="https://via.placeholder.com/800x300" alt="Dashboard preview" />
+    <p>This area displays an overview of your dashboard. Add charts, graphs, or reports here.</p>
+  </div>
+
+  <div class="sidebar">
+    <div class="card">
+      <h3>Statistics</h3>
+      <p>Views: 1,250<br>Sales: 300</p>
+    </div>
+    <div class="card">
+      <h3>Tasks</h3>
+      <p>5 pending<br>3 completed</p>
+    </div>
+    <div class="card">
+      <h3>Messages</h3>
+      <p>New: 2<br>Total: 34</p>
+    </div>
+    <div class="card">
+      <h3>Notifications</h3>
+      <p>⚠️ Server maintenance at 2AM</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 MyDashboard | <a href="#">Facebook</a> | <a href="#">Twitter</a></p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('nav-links').classList.toggle('active');
+  }
+
+  function toggleTheme() {
+    const htmlTag = document.documentElement;
+    const currentTheme = htmlTag.getAttribute('data-theme');
+    htmlTag.setAttribute('data-theme', currentTheme === 'dark' ? 'light' : 'dark');
+  }
+</script>
+
+</body>
+</html>

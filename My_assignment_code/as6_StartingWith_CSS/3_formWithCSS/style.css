@@ -1,0 +1,66 @@
+/* 🎨 Custom Color Palette */
+:root {
+    --bg-light: #f3f4f6;
+    --accent: #2563eb;
+    --text-dark: #1f2937;
+    --input-bg: #e0f2fe;
+    --border: #cbd5e1;
+    --transparent-bg: rgba(37, 99, 235, 0.1);
+  }
+  
+  /* Base styles */
+  body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    padding: 20px;
+  }
+  
+  /* Form container */
+  .form {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 500px;
+    margin: auto;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Form sections */
+  .form__section {
+    border: 1px solid var(--border);
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+  }
+  
+  /* Section with opacity */
+  .form__section--transparent {
+    background-color: var(--transparent-bg); /* RGBA with alpha for opacity */
+  }
+  
+  /* Input styles */
+  .form__input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background-color: var(--input-bg);
+    margin-top: 5px;
+  }
+  
+  /* Button styling */
+  .form__button {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  
+  .form__button:hover {
+    background-color: #1e40af; /* Slightly darker blue */
+  }
+  

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Priority Demo</title>
+
+  <!-- Internal CSS -->
+  <style>
+    /* This is internal CSS */
+    .box {
+      background-color: lightblue;
+      color: darkblue;
+      padding: 10px;
+      margin: 10px;
+      border: 2px solid navy;
+    }
+  </style>
+
+  <!-- Linking external CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Inline CSS will override internal and external -->
+  <div class="box" style="background-color: yellow; color: black;">
+    This is Box 1 with inline CSS (highest priority).
+  </div>
+
+  <!-- Internal CSS will override external CSS -->
+  <div class="box">
+    This is Box 2 with internal CSS (medium priority).
+  </div>
+
+  <!-- External CSS only (lowest priority) -->
+  <div class="external-box">
+    This is Box 3 with external CSS only.
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Absolute vs Relative Positioning</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .container {
+      display: flex;
+      gap: 40px;
+      margin-top: 30px;
+    }
+
+    .box {
+      width: 300px;
+      height: 200px;
+      border: 2px solid #555;
+      padding: 10px;
+      /* background-color: #f0f0f0; */
+    }
+
+    .relative-box {
+      background-color: #cce5ff;
+    }
+
+    .relative-box .inner {
+      position: relative;
+      top: 20px;
+      left: 30px;
+      background-color: #004085;
+      color: white;
+      padding: 5px;
+    }
+
+    .absolute-box {
+      position: relative; /* parent context */
+      background-color: #ffeeba;
+    }
+
+    .absolute-box .inner {
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      background-color: #856404;
+      color: white;
+      padding: 5px;
+    }
+
+    .caption {
+      margin-top: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Difference Between Absolute and Relative Positioning</h1>
+
+  <div class="container">
+    <div class="box relative-box">
+      <strong>Relative Position</strong>
+      <div class="inner">Moved 20px down, 30px right</div>
+      <div class="caption">Position is relative to its normal position.</div>
+    </div>
+
+    <div class="box absolute-box">
+      <strong>Absolute Position</strong>
+      <div class="inner">20px down, 30px right</div>
+      <div class="caption">Position is relative to the closest positioned ancestor.</div>
+    </div>
+  </div>
+
+  <h1>Relative vs Ablsolute  Positioning</h1>
+
+  <table border="1">
+    <thead>
+      <tr><th>Relative</th>
+        <th>Absolute</th>
+        
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Position is relative to its normal position.
+        </td>
+        <td>Position is relative to the closest positioned ancestor.</td>
+      </tr>
+
+      <tr>
+        <td>Syntax <br>
+          {<br>
+            position: relative;<br>
+          }
+        </td>
+        <td>Syntax <br>
+          {<br>
+            position: absolute;<br>
+          }
+        </td>
+      </tr>
+
+      <tr>
+        <td>It do not effects layout flow (original position space preserved)</td>
+
+        <td>It effects layout flow ( original position space is not preserved) </td>
+      </tr>
+          
+      <tr>
+        <td>It use for minor adjustments.</td>
+        <td>It use for precise placemet</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

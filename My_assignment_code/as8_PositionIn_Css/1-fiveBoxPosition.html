@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Box position</title>
+  <style>
+    body {
+      margin: 0;
+      position: relative;
+      height: 100vh;
+    }
+
+    .box {
+      width: 50px;
+      height: 50px;
+      background-color: #3498db;
+      color: white;
+      font-weight: bold;
+      /* display: flex;
+      align-items: center;
+      justify-content: center; */
+      text-align: center;
+    }
+
+    /* Box A */
+    .A {
+      left: 200px;
+      top: 200px;
+      background-color: crimson;
+      position:relative;
+    }
+
+   
+
+    /* Box B: 30px left and 30px above from center of A */
+    .B {
+      left: -30px;
+      top: -30px;
+      background-color: orange;
+      position: absolute;
+    }
+
+    /* Box C: 30px right and 30px above from center of A */
+    .C {
+      right: -30px; 
+      top: -30px;  
+      background-color: green;
+      position: absolute;
+    }
+
+    /* Box D: 30px left and 30px below from center of A */
+    .D {
+      left: -30px; 
+      bottom: -30px;  
+      background-color: teal;
+      position: absolute;
+    }
+
+    /* Box E: 30px right and 30px below from center of A */
+    .E {
+      right: -30px; 
+      bottom: -30px;  
+      background-color: purple;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+  <div class="A box">A
+  <div class="B box">B</div>
+  <div class="C box">C</div>
+  <div class="D box">D</div>
+  <div class="E box">E</div>
+</div>
+</body>
+</html>

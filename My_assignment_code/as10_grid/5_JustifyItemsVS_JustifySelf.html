@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>grid and flexbox</title>
+<style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+    .container{
+        height: auto;
+        border: 1px solid black;
+        padding: 5px;
+        display: grid; 
+        grid-template-rows:repeat(5, 150px); 
+        grid-template-columns: repeat(5, 150px);
+        gap: 10px;
+
+        justify-items: end;
+    }
+    .container > div{
+        padding: 5px;
+        background-color:pink;
+        border: 1px solid black;
+        text-align: center;     
+    }
+
+     
+
+     .item1 {justify-self: start; }
+
+     .item2 { justify-self: end; }
+   
+     .item9 {justify-self: center; }
+
+</style>
+
+
+</head>
+<body>
+    <h1>  Test all properties in grid and flexbox</h1>
+    <div class="container">
+        <div class="item1">item-1</div>
+        <div class="item2">item-2</div>
+        <div class="item3">item-3</div>
+        <div class="item4">item-4</div>
+        <div class="item5">item-5</div>
+        <div class="item6">item-6</div>
+        <div class="item7">item-7</div>
+        <div class="item8">item-8</div>
+        <div class="item9">item-9</div>
+    </div>
+</body>
+</html>
+
+
+
+
+
+
+

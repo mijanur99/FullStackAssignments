@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn_Z-index</title>
+    <style>
+        .box {
+            width: 100px;
+            height: 100px;
+            border: 1px solid black;
+            margin: 10px;
+        }
+        .box_1 {
+            background-color: red;
+            z-index: 3;
+            position:absolute;
+        }
+        .box_2 {
+            background-color: blue;
+            /* z-index: 1; */
+            position:absolute;
+            bottom: 50px;
+        }
+        .box_3 {
+            background-color: green;
+            z-index: 2;
+            position:absolute;
+            top:50px;
+            left:50px;
+        }
+        .container {
+            position: relative;
+            left:50px;
+            top:300px;
+            width: 300px;
+            height:300px;
+            background-color: grey;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="box box_1">index1</div>
+        <div class="box box_2">index2</div>
+        <div class="box box_3">index2</div>
+    </div>
+</body>
+</html>
+
+
+<!-- relative position:
+      it is used to position the element relative to its normal position
+       
+      Absolute position:
+      it is used to position the element relative to its nearest positioned ancestor, 
+      if no positioned ancestor then it is used relative to the body or view port.
+
+      fixed position:
+      it fixed the element at real position.
+      it is used to position the element relative to the browser window.
+      it works through the whole page.
+
+      sticky position:
+      it show its fixed behaviour when it reaches the top of the page.
+      it works only within the parent element.
+  -->

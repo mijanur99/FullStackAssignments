@@ -1,0 +1,86 @@
+
+<!-- Create a grid based layout containing four grid items which arranges them as the screen size changes -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .grid_layout{
+            display: grid;
+            grid-template-columns:1fr;
+            /* grid-template-rows: repeat(2,fr); */
+            grid-gap: 10px;
+            min-height: 100vh;
+        }
+
+        .item{
+           
+            color: black;
+            font-size: 50px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header{
+            background-color: red;
+        }
+        .sidebar{
+            background-color: green;
+        }
+        .main{
+            background-color: yellow;
+        }
+        .footer{
+            background-color: blue;
+        }
+
+       @media (min-width: 800px){
+                .header{
+                    grid-area:h;
+                }
+                .sidebar{
+                    grid-area:s;
+                }
+                .main{
+                    grid-area:m;
+                }
+                .footer{
+                    grid-area:f;
+                }
+
+
+            .grid_layout{
+                grid-template-columns: repeat(3,1fr);
+                grid-template-rows: repeat(3, 1fr);
+            
+                
+                grid-template-areas: "h h h"
+                "s m m"
+                "s f f";
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="grid_layout">
+        <div class="item header">Header</div>
+        <div class="item main">Main</div>
+        <div class="item sidebar">Sidebar</div>
+        
+        <div class="item footer">Footer</div>
+    </div>
+</body>
+</html>
